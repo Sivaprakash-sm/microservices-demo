@@ -182,6 +182,7 @@ spec:
                                              usernameVariable: 'SSH_USER')]) {
             sh '''
               set -eu
+              apk add --no-cache openssh-client >/dev/null 2>&1 || true
               SSH_OPTS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i $SSH_KEY"
 
               # Record current image for rollback
@@ -231,6 +232,7 @@ spec:
                                            usernameVariable: 'SSH_USER')]) {
           sh '''
             set +e
+            apk add --no-cache openssh-client >/dev/null 2>&1 || true
             if [ -s prev_image.txt ]; then
               SSH_OPTS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i $SSH_KEY"
               echo "Rolling back ${DEPLOYMENT} to previous revision..."
@@ -250,6 +252,7 @@ spec:
     }
   }
 }
+
 
 
 
