@@ -13,7 +13,7 @@ spec:
   restartPolicy: Never
   containers:
     - name: go
-      image: golang:1.22
+      image: golang:1.26
       command: ["cat"]
       tty: true
       resources:
@@ -237,5 +237,6 @@ spec:
     }
   }
 }
+
 
 
