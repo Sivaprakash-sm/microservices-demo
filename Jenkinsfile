@@ -151,6 +151,10 @@ spec:
               --dockerfile=Dockerfile \
               --destination=${IMAGE_REPO}:${IMAGE_TAG} \
               --destination=${IMAGE_REPO}:latest \
+              --insecure \
+              --insecure-pull \
+              --skip-tls-verify \
+              --skip-tls-verify-pull \
               --cache=true \
               --cache-repo=${REGISTRY_HOST}/online-boutique/_cache \
               --cleanup
@@ -235,3 +239,4 @@ spec:
     }
   }
 }
+
