@@ -117,12 +117,13 @@ spec:
                 set -eu
                 sonar-scanner \
                   -Dsonar.host.url=$SONAR_HOST \
-                  -Dsonar.login=$SONAR_TOKEN \
+                  -Dsonar.token=$SONAR_TOKEN \
                   -Dsonar.projectKey=$SONAR_PROJECT \
                   -Dsonar.projectName=$SONAR_PROJECT \
                   -Dsonar.projectVersion=$GIT_SHA_SHORT \
                   -Dsonar.sources=. \
-                  -Dsonar.exclusions=**/*_test.go,**/vendor/**,**/genproto/** \
+                  -Dsonar.inclusions=**/*.go \
+                  -Dsonar.exclusions=**/*_test.go,**/vendor/**,**/genproto/**,**/static/**,**/templates/** \
                   -Dsonar.go.coverage.reportPaths=coverage.out
               '''
             }
@@ -237,6 +238,7 @@ spec:
     }
   }
 }
+
 
 
 
