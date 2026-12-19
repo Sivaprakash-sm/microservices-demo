@@ -57,8 +57,6 @@ spec:
   }
 
   options {
-    timestamps()
-    ansiColor('xterm')
     buildDiscarder(logRotator(numToKeepStr: '25'))
     disableConcurrentBuilds()
     timeout(time: 30, unit: 'MINUTES')
@@ -239,4 +237,5 @@ spec:
     }
   }
 }
+
 
